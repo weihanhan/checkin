@@ -26,6 +26,12 @@ const glados = async () => {
       ]
     }
 
+    // 签到重复判断：code === 1 视为重复签到，跳过后续请求与通知推送
+    if (checkin.code === 1) {
+      console.log(`[签到重复] ${checkin.message}`)
+      return
+    }
+
     // 签到成功后获取账户状态
     const status = await fetch(`https://${domain}/api/user/status`, {
       method: 'GET',

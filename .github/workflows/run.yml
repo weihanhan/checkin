@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
   schedule:
-    - cron: 15 12 * * * # UTC 时间 12:15 执行
+    - cron: 29 0,12 * * * # 每天执行两次，避免 action 执行延迟导致漏签
 
 jobs:
   run:
