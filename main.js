@@ -16,20 +16,20 @@ const glados = async () => {
       body: JSON.stringify({ token: domain }),
     }).then((r) => r.json())
 
-    // 签到接口判断：code 小于 0 视为失败（如 -2 表示无权限/Cookie 失效）
-    if (checkin.code === undefined || checkin.code < 0) {
+    // 签到重复判断：code === 1 视为重复签到，跳过后续请求与通知推送
+    if (checkin.code === 1) {
+      console.log(`[签到重复] ${checkin.message}`)
+      return
+    }
+
+    // 签到接口判断：非 0 视为失败（如 -2 表示无权限/Cookie 失效，5 表示 Cloudflare 验证失败）
+    if (checkin.code === undefined || checkin.code !== 0) {
       return [
         '签到失败',
         `状态码: ${checkin.code}`,
         `提示信息: ${checkin.message}`,
         `<${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}>`,
       ]
-    }
-
-    // 签到重复判断：code === 1 视为重复签到，跳过后续请求与通知推送
-    if (checkin.code === 1) {
-      console.log(`[签到重复] ${checkin.message}`)
-      return
     }
 
     // 签到成功后获取账户状态
