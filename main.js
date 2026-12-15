@@ -417,9 +417,9 @@ const glados = async () => {
         pointsSummary.push(`账号${accountNo}(${account.envName}): 查询失败`)
       }
 
-      // 5. 自动兑换
-      const autoExchange = String(process.env.AUTO_EXCHANGE || 'true').toLowerCase() !== 'false'
-       console.log(`[${autoExchange}]`)
+      // 5. 自动兑换（默认关闭，仅当显式配置 AUTO_EXCHANGE=true 时开启）
+      const autoExchange = String(process.env.AUTO_EXCHANGE || 'false').trim().toLowerCase() === 'true'
+      console.log(`[${autoExchange}]`)
       const exchangeThreshold = Number(process.env.EXCHANGE_THRESHOLD || 500)
       if (autoExchange && currentPoints != null && currentPoints >= exchangeThreshold) {
         try {
